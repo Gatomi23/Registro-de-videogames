@@ -1,7 +1,3 @@
-# adastro de jogos com JSON
-
-# Dificuldade: Médio
-
 # Objetivo
 # Criar um sistema para cadastrar jogos e armazenar os dados em JSON.
 # Cada jogo deverá possuir:
@@ -16,15 +12,24 @@
 # - Usar json.load() para carregar os dados.
 # - Listar todos os jogos cadastrados.
 # - Os registros precisam continuar existindo mesmo depois que o programa for fechado.
-# Você vai praticar: listas, dicionários, JSON, arquivos, loops e funções.
+# praticar: listas, dicionários, JSON, arquivos, loops e funções.
 import json
-endereço = r"C:\Users\Andra\OneDrive\Desktop\MP3\jogos.json"
+endereço = r"C:\Users\Andra\OneDrive\Desktop\MP3\Registro de jogos\jogos.json"
+pagamento = r"C:\Users\Andra\OneDrive\Desktop\MP3\Registro de jogos\Pagamento.json"
+acumulo = registro = apagando = total = 0
 try:
     with open(endereço, "r", encoding="utf-8") as arquivo:
         dados = json.load(arquivo)
-except:
+except FileNotFoundError:
      dados = []
 
+try:
+    with open(pagamento, "r", encoding="utf-8") as arquivo:
+        pagar = json.load(arquivo)
+except FileNotFoundError:
+    pagar = []
+
+       
 def novo_jogo(n, g, a, no):
     informação = {"nome": n, "genero": g, "ano de lançamento": a, "nota": no}
     dados.append(informação)
@@ -42,6 +47,8 @@ while True:
         ano = int(input("Ano de lançamento: "))
         nota = float(input("Nota: "))
         novo_jogo(nome, genero, ano, nota)
+        acumulo += 15
+        registro += 1
 
     elif opção == 2:
 
@@ -63,13 +70,28 @@ while True:
         else:
             print("Não foi possivel encontrar esse jogo")
 
+        acumulo += 20
+        apagando += 1
+
     elif opção == 4:
         print("Obrigado pela preferencia!")
         break
 
     else:
-        print("Opção invalida") 
-        
+        print("Opção invalida")
+ 
+total = float(input(f"O total do serviço ficou {acumulo}R$, por favor digite o valor para pagar: "))
+while total != acumulo:
+    print(f"ERRO! o total é de R${acumulo} e não de R${total}R$, por favor faça o pagamento novamente")
+    total = float(input("Digite o valor novamente: "))
+else:
+    print("\nPAGAMENTO REALIZADO COM SUCESSO")
+
+informações_pagar = {"Total": total, "Registro": registro, "Apagar": apagando, "Lendo": "Por conta da casa"}
+pagar.append(informações_pagar)
+
+with open(pagamento, "w", encoding="utf-8") as pagando:
+    json.dump(pagar, pagando, indent=4, ensure_ascii=False)
 
 with open(endereço, "w", encoding="utf-8") as reforma:
     json.dump(dados, reforma, indent=4, ensure_ascii=False)

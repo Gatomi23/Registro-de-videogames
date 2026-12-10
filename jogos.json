@@ -4,5 +4,17 @@
         "genero": "RPG",
         "ano de lançamento": 2020,
         "nota": 9.5
+    },
+    {
+        "nome": "MINECRAFT",
+        "genero": "RPG",
+        "ano de lançamento": 2011,
+        "nota": 8.5
+    },
+    {
+        "nome": "OMORI",
+        "genero": "SUSPENSE",
+        "ano de lançamento": 2024,
+        "nota": 9.5
     }
 ]
